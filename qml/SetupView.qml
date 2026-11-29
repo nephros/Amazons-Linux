@@ -30,6 +30,7 @@ Dialog {
         gameConfig.setValue("boardwidth", boardWidth.sliderValue)
         gameConfig.setValue("boardheight", boardHeight.sliderValue)
         appConfig.setValue("sfx", enableSFX.checked)
+        gameConfig.setValue("boardZoom", boardZoom.sliderValue)
         colorScheme = new Object(colorSchemes.get(colorSchemeIdx))
         appConfig.setValue("colorScheme", colorSchemeIdx)
         boardOverlay = new Object(boardOverlays.get(boardOverlayIdx))
@@ -205,6 +206,17 @@ Dialog {
                 icon.source: "image://theme/icon-m-file-audio"
                 checked: areSFXEnabled
                 onCheckedChanged: areSFXEnabled = checked
+            }
+
+            Slider { id: boardZoom
+                width: parent.width
+                label: i18n.tr("Board Zoom")
+                stepSize: 1
+                minimumValue: 7
+                maximumValue: 19
+                value: appConfig.value("boardZoom", 10)
+                valueText: sliderValue + " " + i18n.tr("Squares")
+                handleVisible: true
             }
 
             SectionHeader { text: i18n.tr("Color Scheme") }

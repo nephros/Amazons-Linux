@@ -193,7 +193,7 @@ Page {
             width: Math.min(Screen.height, Screen.width) - Theme.horizontalPageMargin
             height: width
 
-            property real squareSize: width / Math.max(10, Amazons.getBoardWidth() )
+            property real squareSize: width / Math.max(appConfig.value("boardZoom", 10), Amazons.getBoardWidth() )
 
             onPaint: {
                 var ctx = gameCanvas.getContext('2d')
