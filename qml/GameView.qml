@@ -65,11 +65,16 @@ Page {
     SoundEffect { id: spearfx
         source: "sfx/spear.wav"
     }
+    SoundEffect { id: invalidfx
+        source: "sfx/invalid.wav"
+    }
     SoundEffect { id: gameoverfx
         //source: "sfx/spear.wav"
     }
     function playSound(sfx) {
         if (setupView.areSFXEnabled) {
+            if (sfx == "invalid")
+                invalidfx.play()
             if (sfx == "click")
                 clickfx.play()
             else if (sfx == "white")
@@ -311,12 +316,14 @@ Page {
                         switch (gameViewPage.clickedSquare) {
                             case 0:
                                 if (!Amazons.setSrc(x, y)) {
+                                    gameViewPage.playSound("invalid")
                                     return
                                 }
                                 gameViewPage.playSound("click")
                                 break
                             case 1:
                                 if (!Amazons.setDst(x, y)) {
+                                    gameViewPage.playSound("invalid")
                                     return
                                 }
                                 gameViewPage.playSound("click")
@@ -324,6 +331,7 @@ Page {
                             case 2:
                             default:
                                 if (!Amazons.moveAmazon(x, y)) {
+                                    gameViewPage.playSound("invalid")
                                     return
                                 }
                                 var winner = Amazons.gameIsOver()
