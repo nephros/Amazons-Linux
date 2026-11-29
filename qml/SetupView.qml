@@ -150,6 +150,8 @@ Dialog {
 
             DialogHeader { id: header; }//title: i18n.tr("Game Settings") }
 
+            SectionHeader { text: i18n.tr("Custom Games"); font.pixelSize: Theme.fontSizeMedium }
+
             Slider { id: p1amazons
                 width: parent.width
                 label: i18n.tr("Player 1 Amazons")
@@ -194,10 +196,13 @@ Dialog {
                 handleVisible: true
             }
 
-            TextSwitch {
+            SectionHeader { text: i18n.tr("Look and Feel"); font.pixelSize: Theme.fontSizeMedium }
+
+            IconTextSwitch {
                 id: enableSFX
                 width: parent.width
                 text: i18n.tr("Enable sound effects")
+                icon.source: "image://theme/icon-m-file-audio"
                 checked: areSFXEnabled
                 onCheckedChanged: areSFXEnabled = checked
             }
