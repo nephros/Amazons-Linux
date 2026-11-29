@@ -6,6 +6,7 @@ ln -s ../qml/*.qml .
 ln -s ../qml/sprites .
 ln -s ../qml/boards .
 ln -s ../qml/sfx .
+ln -s ../assets/logo.png cover-background.png
 ln -s ../SailfishOS/harbour-amazons.qml
 mkdir -p plugins/Amazons
 pushd plugins/Amazons
