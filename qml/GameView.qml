@@ -140,22 +140,6 @@ Page {
     SilicaFlickable {
         anchors.fill: parent
         clip: true
-        PageHeader { id: header; title: i18n.tr("Amazons")
-                     description: stateLabel.text
-                Image {
-                    visible: !gameViewPage.isGameOver
-                    source: (stateLabel.toMove == 1)
-                        ? Qt.resolvedUrl("sprites/P1.png")
-                        : Qt.resolvedUrl("sprites/P2.png")
-                    anchors.verticalCenter: parent.extraContent.verticalCenter
-                    anchors.left: parent.extraContent.left
-                    sourceSize.width: 40
-                    sourceSize.height: 40
-                    width: Theme.iconSizeMedium
-                    height: Theme.iconSizeMedium
-                    fillMode: Image.PreserveAspectFit
-                }
-        }
 
         PullDownMenu {
             MenuItem {
@@ -387,6 +371,23 @@ Page {
             }
         }
         }
+        PageHeader { id: header; title: i18n.tr("Amazons")
+                     description: stateLabel.text
+                Image {
+                    visible: !gameViewPage.isGameOver
+                    source: (stateLabel.toMove == 1)
+                        ? Qt.resolvedUrl("sprites/P1.png")
+                        : Qt.resolvedUrl("sprites/P2.png")
+                    anchors.verticalCenter: parent.extraContent.verticalCenter
+                    anchors.left: parent.extraContent.left
+                    sourceSize.width: 40
+                    sourceSize.height: 40
+                    width: Theme.iconSizeMedium
+                    height: Theme.iconSizeMedium
+                    fillMode: Image.PreserveAspectFit
+                }
+        }
+
     }
 
     /*
