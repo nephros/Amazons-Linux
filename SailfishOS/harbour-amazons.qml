@@ -20,6 +20,8 @@ ApplicationWindow {
     UbuUnits { id: units }
     QtObject { id: i18n; function tr(s) { return qsTr(s) } }
 
+    property url miniGame
+
     // application settings:
     property alias appConfig: appConfig
     property alias gameConfig: gameConfig
@@ -46,6 +48,15 @@ ApplicationWindow {
                 icon.source: "./cover-background.png"
                 icon.height: Theme.iconSizeLarge
                 icon.width: Theme.iconSizeLarge
+            }
+            Image {
+                width: Theme.iconSizeLarge
+                height: Theme.iconSizeLarge
+                visible: !!app.miniGame
+                source: app.miniGame
+                anchors.bottom: parent.bottom
+                anchors.bottomMargin: Theme.itemSizeSmall
+                anchors.horizontalCenter: parent.horizontalCenter
             }
         }
     }

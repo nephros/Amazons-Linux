@@ -118,7 +118,15 @@ Page {
         stateLabel.text = i18n.tr("Bows to move")
     }
 
-    onStatusChanged: if(status === PageStatus.Active) gameCanvas.requestPaint()
+    onStatusChanged: {
+        if(status === PageStatus.Active) gameCanvas.requestPaint()
+        else if(status === PageStatus.Deactivating) {
+            gameCanvas.grabToImage(function(result) {
+                app.miniGame = result.url
+                console.debug("grabbed:", result.url.toString())
+            })
+        }
+    }
     Connections {
         target: app
         onApplicationActiveChanged: if (applicationActive) gameCanvas.requestPaint()
