@@ -196,10 +196,10 @@ Page {
             onPaint: {
                 var ctx = gameCanvas.getContext('2d')
                 ctx.fillStyle = setupView.colorScheme.whiteSquare
+                ctx.globalAlpha = 1.0
                 if ( setupView.boardOverlayIdx > 0 ) {
                     ctx.drawImage("boards/" + setupView.boardOverlay.image,
                         0, 0, gameCanvas.width, gameCanvas.height)
-                    ctx.globalAlpha = 0.8
                 } else {
                     ctx.fillRect(0, 0, gameCanvas.width, gameCanvas.height)
                 }
@@ -213,13 +213,13 @@ Page {
                     }
                 }
                 if (gameViewPage.isSettingUp) {
+                    ctx.globalAlpha = 1.0
                     // If setting up, show stored player positions
                     for (var i = 0; i < gameViewPage.pickedPositions * 2; i += 2) {
                         var x = gameViewPage.initialPositions[i]
                         var y = gameViewPage.initialPositions[i + 1]
                         ctx.fillStyle = Qt.rgba(0, 128, 128, 0.5)
                         ctx.fillRect(x * squareSize, y * squareSize, squareSize, squareSize)
-                        ctx.globalAlpha = 1.0
                         if (i < gameViewPage.p1count * 2) {
                             ctx.drawImage("sprites/P1.png", x * squareSize, y * squareSize, squareSize, squareSize)
                         } else {
@@ -229,9 +229,9 @@ Page {
                     }
                 } else {
                     // If playing, draw player positions and arrows
+                    ctx.globalAlpha = 1.0
                     for (var x = 0; x < Amazons.getBoardWidth(); x++) {
                         for (var y = 0; y < Amazons.getBoardHeight(); y++) {
-                            ctx.globalAlpha = 1.0
                             switch (Amazons.getSquareState(x, y)) {
                                 case Amazons.QWHITE:
                                     ctx.drawImage("sprites/P1.png", x * squareSize, y * squareSize, squareSize, squareSize)
@@ -246,7 +246,6 @@ Page {
                                 default:
                                     break
                             }
-                            ctx.globalAlpha = 0.8
                         }
                     }
                     // If in the middle of a move, highlight chosen squares
@@ -266,6 +265,7 @@ Page {
                     }
                     // If the game is over, highlight the regions controlled by each player
                     if (gameViewPage.isGameOver && Amazons.highlightRegions) {
+                        ctx.globalAlpha = 1.0
                         for (var x = 0; x < Amazons.getBoardWidth(); x++) {
                             for (var y = 0; y < Amazons.getBoardHeight(); y++) {
                                 switch (Amazons.getMapState(x, y)) {
