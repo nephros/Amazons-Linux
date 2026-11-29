@@ -410,6 +410,8 @@ Page {
         gameCanvas.loadImage("sprites/P2.png")
         gameCanvas.loadImage("sprites/FireMulti.png")
         //gameCanvas.loadImage("sprites/Occupied.png")
+        if ( setupView.boardOverlayIdx > 0 )
+            gameCanvas.loadImage("boards/" + setupView.boardOverlay.image)
         newStandardGame()
     }
 }
