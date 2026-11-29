@@ -148,7 +148,7 @@ Page {
                     sourceSize.height: 40
                     width: Theme.iconSizeMedium
                     height: Theme.iconSizeMedium
-                    fillMode: Image.KeepAspectFit
+                    fillMode: Image.PreserveAspectFit
                 }
         }
 
