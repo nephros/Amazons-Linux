@@ -176,10 +176,14 @@ Page {
         Flickable { id: gameflick
 
             //clip: true
-            anchors.top: header.bottom
-            anchors.bottom: parent.bottom
+            anchors.topMargin: isPortrait
+                ? Math.min(Screen.height, Screen.width) - (header.height + (gameCanvas.height/2))
+                : 0
+            anchors.top:       header.bottom
+            anchors.bottom:    parent.bottom
             anchors.horizontalCenter: header.horizontalCenter
-            width: Math.min(Screen.height, Screen.width) - Theme.horizontalPageMargin
+
+            width: (isPortrait ? Math.min(Screen.height, Screen.width) : height) - Theme.horizontalPageMargin
 
             contentHeight: gameCanvas.height
             contentWidth: gameCanvas.width
