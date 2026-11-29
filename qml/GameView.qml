@@ -375,6 +375,15 @@ Page {
                 }
             }
         }
+        Image {
+            cache: true
+            opacity: 0.1
+            visible: setupView.boardOverlayIdx > 0
+            source: setupView.boardOverlayIdx > 0
+                ? Qt.resolvedUrl("boards/" + setupView.boardOverlay.image)
+                :  ""
+            anchors.fill: gameCanvas
+        }
         }
     }
 

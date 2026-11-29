@@ -32,6 +32,8 @@ Dialog {
         appConfig.setValue("sfx", enableSFX.checked)
         colorScheme = new Object(colorSchemes.get(colorSchemeIdx))
         appConfig.setValue("colorScheme", colorSchemeIdx)
+        boardOverlay = new Object(boardOverlays.get(boardOverlayIdx))
+        appConfig.setValue("boardOverlay", boardOverlayIdx)
     }
 
     function parseWithDefault(text, def) {
@@ -105,6 +107,37 @@ Dialog {
             setProperty(3, "redSquare",   Theme.rgba("#d41d3e", 0.5).toString())
             setProperty(3, "blueSquare", Theme.rgba(Theme.highlightFromColor(Qt.rgba(0, 0, 1,0.5), Theme.colorScheme), 0.5).toString())
             colorScheme = new Object(colorSchemes.get(colorSchemeIdx))
+        }
+    }
+
+    property QtObject boardOverlay: {}
+    property int boardOverlayIdx: appConfig.value("boardOverlay", 0) < boardOverlays.count
+                                 ? Math.floor(appConfig.value("boardOverlay", 0))
+                                 : 0
+    ListModel { id: boardOverlays
+        ListElement {
+            displayName: ""
+            image:   ""
+        }
+        ListElement {
+            displayName: ""
+            image:   "overlay_wood.jpg"
+        }
+        ListElement {
+            displayName: ""
+            image:   "overlay_marble.jpg"
+        }
+        ListElement {
+            displayName: ""
+            image:   "overlay_ceramic.jpg"
+        }
+        // work around ListElement: cannot use script for property value
+        Component.onCompleted: {
+            setProperty(0, "displayName", i18n.tr("None"))
+            setProperty(1, "displayName", i18n.tr("Wood"))
+            setProperty(2, "displayName", i18n.tr("Marble"))
+            setProperty(3, "displayName", i18n.tr("Ceramic"))
+            boardOverlay = new Object(boardOverlays.get(boardOverlayIdx))
         }
     }
 
@@ -189,6 +222,32 @@ Dialog {
                             text: model.displayName
                             font.pixelSize: Theme.fontSizeTiny
                             color: colorSchemeIdx == index ? Theme.primaryColor : Theme.secondaryHighlightColor
+                        }
+                    }
+                }
+            }
+
+            SectionHeader { text: i18n.tr("Board Texture") }
+
+            Grid { id: boardOverlayGrid
+                anchors.horizontalCenter: parent.horizontalCenter
+                spacing: Theme.paddingLarge
+                rows: 1; columns: 4
+                Repeater { model: boardOverlays
+                delegate: GridItem {
+                        onClicked: { boardOverlayIdx = index }
+                        width: units.gu(6); height:  units.gu(6) + label.height
+                        Image { id: img
+                            width: units.gu(4); height: width
+                            source: index > 0 ? Qt.resolvedUrl("boards/" + model.image) : ""
+                            fillMode: Image.PreserveAspectCrop
+                        }
+                        Label { id: label
+                            anchors.top: img.bottom
+                            anchors.horizontalCenter: img.horizontalCenter
+                            text: model.displayName
+                            font.pixelSize: Theme.fontSizeTiny
+                            color: boardOverlayIdx == index ? Theme.primaryColor : Theme.secondaryHighlightColor
                         }
                     }
                 }
