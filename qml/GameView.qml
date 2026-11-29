@@ -386,19 +386,29 @@ Page {
         }
         }
         PageHeader { id: header; title: i18n.tr("Amazons")
-                     description: stateLabel.text
-                Image {
+                Image { id: pieceImage
                     visible: !gameViewPage.isGameOver
-                    source: (stateLabel.toMove == 1)
-                        ? Qt.resolvedUrl("sprites/P1.png")
-                        : Qt.resolvedUrl("sprites/P2.png")
                     anchors.verticalCenter: parent.extraContent.verticalCenter
                     anchors.left: parent.extraContent.left
                     sourceSize.width: 40
                     sourceSize.height: 40
-                    width: Theme.iconSizeMedium
-                    height: Theme.iconSizeMedium
-                    fillMode: Image.PreserveAspectFit
+                    height: Theme.itemSizeSmall; width: height
+                    fillMode: Image.Scale
+
+                    source: Qt.resolvedUrl("sprites/P1.png")
+                    property url tmpSource: (stateLabel.toMove == 1)
+                        ? Qt.resolvedUrl("sprites/P1.png")
+                        : Qt.resolvedUrl("sprites/P2.png")
+                    onTmpSourceChanged: fadeOut.start()
+                    //onSourceChanged:    fadeIn.start()
+                    NumberAnimation on opacity{ id: fadeOut; to: 0.2; duration: 400
+                        onStopped: {
+                            pieceImage.source = pieceImage.tmpSource
+                            header.description = stateLabel.text
+                            fadeIn.start()
+                        }
+                    }
+                    NumberAnimation on opacity{ id: fadeIn; to: 1; duration: 400 }
                 }
         }
 
