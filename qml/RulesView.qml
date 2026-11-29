@@ -41,7 +41,7 @@ Page {
 			}
 
 			WrappingLabel {
-				text: i18n.tr("Amazons is a game invented in 1988 by Walter Zamkauskas of Argentina. It's similar to go and chess. Two players each control a number of Amazons. These can move any number of squares in any direction like chess queens. After moving, they shoot an arrow which permanently occupies the tile on which it lands. The arrow can land on any square accessible by a chess-queen-like move from the Amazon's new location. Amazons and arrows cannot move across a square if it is occupied by an arrow or another Amazon. The first player unable to make a legal move loses. Equivalently, the last player able to make a legal move wins the game.")
+				text: i18n.tr("Amazons is a game invented in 1988 by Walter Zamkauskas of Argentina. It's similar to Go and Chess. Two players each control a number of Amazons. These can move any number of squares in any direction like chess queens. After moving, they shoot an arrow which permanently occupies the tile on which it lands. The arrow can land on any square accessible by a chess-queen-like move from the Amazon's new location. Amazons and arrows cannot move across a square if it is occupied by an arrow or another Amazon. The first player unable to make a legal move loses. Equivalently, the last player able to make a legal move wins the game.")
 			}
 
 			WrappingLabel {
