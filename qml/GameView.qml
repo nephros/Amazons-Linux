@@ -195,9 +195,15 @@ Page {
             property real squareSize: Math.min(Screen.height, Screen.width) / 10
             onPaint: {
                 var ctx = gameCanvas.getContext('2d')
-                // Draw grid of squares
                 ctx.fillStyle = setupView.colorScheme.whiteSquare
-                ctx.fillRect(0, 0, gameCanvas.width, gameCanvas.height)
+                if ( setupView.boardOverlayIdx > 0 ) {
+                    ctx.drawImage("boards/" + setupView.boardOverlay.image,
+                        0, 0, gameCanvas.width, gameCanvas.height)
+                    ctx.globalAlpha = 0.8
+                } else {
+                    ctx.fillRect(0, 0, gameCanvas.width, gameCanvas.height)
+                }
+                // Draw grid of squares
                 ctx.fillStyle = setupView.colorScheme.blackSquare
                 for (var x = 0; x < Amazons.getBoardWidth(); x++) {
                     for (var y = 0; y < Amazons.getBoardHeight(); y++) {
@@ -213,15 +219,19 @@ Page {
                         var y = gameViewPage.initialPositions[i + 1]
                         ctx.fillStyle = Qt.rgba(0, 128, 128, 0.5)
                         ctx.fillRect(x * squareSize, y * squareSize, squareSize, squareSize)
+                        ctx.globalAlpha = 1.0
                         if (i < gameViewPage.p1count * 2) {
                             ctx.drawImage("sprites/P1.png", x * squareSize, y * squareSize, squareSize, squareSize)
                         } else {
                             ctx.drawImage("sprites/P2.png", x * squareSize, y * squareSize, squareSize, squareSize)
-                        }                   }
+                        }
+                        ctx.globalAlpha = 0.8
+                    }
                 } else {
                     // If playing, draw player positions and arrows
                     for (var x = 0; x < Amazons.getBoardWidth(); x++) {
                         for (var y = 0; y < Amazons.getBoardHeight(); y++) {
+                            ctx.globalAlpha = 1.0
                             switch (Amazons.getSquareState(x, y)) {
                                 case Amazons.QWHITE:
                                     ctx.drawImage("sprites/P1.png", x * squareSize, y * squareSize, squareSize, squareSize)
@@ -236,6 +246,7 @@ Page {
                                 default:
                                     break
                             }
+                            ctx.globalAlpha = 0.8
                         }
                     }
                     // If in the middle of a move, highlight chosen squares
@@ -374,15 +385,6 @@ Page {
                     }
                 }
             }
-        }
-        Image {
-            cache: true
-            opacity: 0.1
-            visible: setupView.boardOverlayIdx > 0
-            source: setupView.boardOverlayIdx > 0
-                ? Qt.resolvedUrl("boards/" + setupView.boardOverlay.image)
-                :  ""
-            anchors.fill: gameCanvas
         }
         }
     }
