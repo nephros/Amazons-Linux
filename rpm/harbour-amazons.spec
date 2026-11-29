@@ -28,6 +28,7 @@ BuildRequires:  pkgconfig(Qt5Quick)
 BuildRequires:  qt5-qttools-linguist
 BuildRequires:  cmake
 BuildRequires:  intltool
+BuildRequires:  (gcc-c++ or clang)
 
 BuildRequires:  sailfish-svg2png
 BuildRequires:  qml-rpm-macros
