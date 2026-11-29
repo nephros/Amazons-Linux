@@ -35,6 +35,7 @@ Page {
     property SetupView setupView: SetupView { }
 
     QtObject{ id: stateLabel
+        property int toMove: 1
         property string text: i18n.tr("Bows to move")
     }
 
@@ -136,6 +137,19 @@ Page {
         clip: true
         PageHeader { id: header; title: i18n.tr("Amazons")
                      description: stateLabel.text
+                Image {
+                    visible: !gameViewPage.isGameOver
+                    source: (stateLabel.toMove == 1)
+                        ? Qt.resolvedUrl("sprites/P1.png")
+                        : Qt.resolvedUrl("sprites/P2.png")
+                    anchors.verticalCenter: parent.extraContent.verticalCenter
+                    anchors.left: parent.extraContent.left
+                    sourceSize.width: 40
+                    sourceSize.height: 40
+                    width: Theme.iconSizeMedium
+                    height: Theme.iconSizeMedium
+                    fillMode: Image.KeepAspectFit
+                }
         }
 
         PullDownMenu {
@@ -338,9 +352,11 @@ Page {
                                 } else {
                                     if (Amazons.whiteToPlay()) {
                                         stateLabel.text = i18n.tr("Bows to move")
+                                        stateLabel.toMove = 1
                                         gameViewPage.playSound("black")
                                     } else {
                                         stateLabel.text = i18n.tr("Spears to move")
+                                        stateLabel.toMove = 2
                                         gameViewPage.playSound("white")
                                     }
                                 }
