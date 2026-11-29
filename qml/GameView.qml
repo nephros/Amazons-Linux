@@ -182,9 +182,12 @@ Page {
             contentWidth: gameCanvas.width
         Canvas {
             id: gameCanvas
-            anchors.centerIn: parent
 
-            property real squareSize: Math.min(Screen.height, Screen.width) / 10
+            width: Math.min(Screen.height, Screen.width) - Theme.horizontalPageMargin
+            height: width
+
+            property real squareSize: width / Math.max(10, Amazons.getBoardWidth() )
+
             onPaint: {
                 var ctx = gameCanvas.getContext('2d')
                 ctx.fillStyle = setupView.colorScheme.whiteSquare
